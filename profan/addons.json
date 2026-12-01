@@ -341,7 +341,7 @@
         },
         {
             "name": "schrift.h",
-            "url": "https://raw.githubusercontent.com/elydre/libatron/main/rsc/libschrift/schrift.h",
+            "url": "https://raw.githubusercontent.com/elydre/libatron/main/rsc/headers/libschrift/schrift.h",
             "make_path": ["include", "addons", "schrift.h"],
             "profan_path": ["sys", "include", "schrift.h"]
         },
@@ -372,7 +372,7 @@
         },
         {
             "name": "cJSON.h",
-            "url": "https://raw.githubusercontent.com/elydre/libatron/main/rsc/libcjson/cJSON.h",
+            "url": "https://raw.githubusercontent.com/elydre/libatron/main/rsc/headers/libcjson/cJSON.h",
             "make_path": ["include", "addons", "cJSON.h"],
             "profan_path": ["sys", "include", "cJSON.h"]
         },
@@ -553,7 +553,7 @@
         },
         {
             "name": "archive.h",
-            "url": "https://raw.githubusercontent.com/elydre/libatron/main/rsc/libarchive/archive.h",
+            "url": "https://raw.githubusercontent.com/elydre/libatron/main/rsc/headers/libarchive/archive.h",
             "make_path": ["include", "addons", "archive.h"],
             "profan_path": ["sys", "include", "archive.h"]
         },
