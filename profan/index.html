@@ -49,7 +49,7 @@ function getLatestRelease() {
 window.onload = function() {
     getLatestRelease()
     .then(latest => {
-        var emulator = window.emulator = new V86Starter({
+        var emulator = window.emulator = new V86({
             wasm_path: "/profan/pwp/build/v86.wasm",
             memory_size: 128 * 1024 * 1024,
             vga_memory_size: 8 * 1024 * 1024,
