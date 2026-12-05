@@ -7,68 +7,23 @@
 <script>
 "use strict";
 
-function getLatestRelease() {
-    return new Promise((resolve, reject) => {
-        var api_url = "https://api.github.com/repos/esolangs/profanOS-build/contents/post55-iso";
-        var request = new XMLHttpRequest();
-
-        request.open("GET", api_url, true);
-        request.onload = function() {
-            if (request.status < 200 || request.status >= 300) {
-                reject("HTTP Error: " + request.status);
-                return;
-            }
-
-            var data = JSON.parse(request.responseText);
-            let elements = data.map((x, idx) => [x.name.substr(9, x.name.length - 13), idx]);
-
-            elements.sort(
-                function(a, b) {
-                    a = a[0];
-                    b = b[0];
-
-                    if (a.startsWith(b + "-")) return -1
-                    if (b.startsWith(a + "-")) return  1
-                    return a.localeCompare(b, undefined, { numeric: true, sensitivity: "case", caseFirst: "upper" })
-                }
-            )
-
-            elements = elements.map(x => x[1]);
-    
-            resolve(data[elements[elements.length - 1]].name);
-        }
-
-        request.onerror = function() {
-            reject("Network Error");
-        }
-
-        request.send();
-    });
-}
-
 window.onload = function() {
-    getLatestRelease()
-    .then(latest => {
-        var emulator = window.emulator = new V86Starter({
-            wasm_path: "/profan/pwp/build/v86.wasm",
-            memory_size: 128 * 1024 * 1024,
-            vga_memory_size: 8 * 1024 * 1024,
-            screen_container: document.getElementById("screen_container"),
-            bios: {
-                url: "/profan/pwp/bios/seabios.bin",
-            },
-            vga_bios: {
-                url: "/profan/pwp/bios/vgabios.bin",
-            },
-            cdrom: {
-                url: "https://esolangs.github.io/profanOS-build/post55-iso/" + latest,
-            },
-            boot_order: 0x123,
-            autostart: true,
-        });
-    })
-    .catch(err => {
-        console.error("Erreur:", err);
+    var emulator = window.emulator = new V86Starter({
+        wasm_path: "/profan/pwp/build/v86.wasm",
+        memory_size: 128 * 1024 * 1024,
+        vga_memory_size: 8 * 1024 * 1024,
+        screen_container: document.getElementById("screen_container"),
+        bios: {
+            url: "/profan/pwp/bios/seabios.bin",
+        },
+        vga_bios: {
+            url: "/profan/pwp/bios/vgabios.bin",
+        },
+        cdrom: {
+            url: "https://github.com/elydre/profanOS/releases/download/latest/profanOS.iso",
+        },
+        boot_order: 0x123,
+        autostart: true,
     });
 }
 </script>

@@ -8,7 +8,6 @@ le chemins de profan dans les sources est a changer, c'est generalement
 | ------------------------- | ------ | -------- | ----- |
 | [bash](bash.zip)          | nope   | linux    | necessite des signaux et termios | 
 | [libbearssl](bearssl.zip) | OK ?   | linux    | build mais infernal a utiliser   |
-| [gcc](build_gcc.zip)      | OK ~   | linux    | fonctionne mais necessite des ajustements et un gros disque |
 | [libX11](libX11.zip)      | nope   | linux    | demande `xcb` et probablement un serveur X11 pour build |
 | [mimalloc](mimalloc.zip)  | nope   | profanOS | `/src/prim/profanOS` à implementer pour gerer les pages memoire |
 | [mksh](mksh.zip)          | OK ~   | profanOS | build mais vieux et peu utile |
@@ -19,6 +18,5 @@ le chemins de profan dans les sources est a changer, c'est generalement
 | Drivers                   | Issues |
 | ------------------------- | ------ |
 | [rtl8139](https://github.com/elydre/elydre/blob/main/projet/profan/drivers/rtl8139.c) | fonctionne mal, crash et problemes aleatoires |
-| [rtl8168](https://github.com/elydre/elydre/blob/main/projet/profan/drivers/rtl8168.c) | necessite le msi pour fonctionner sur le pc region |
 
 bon courage
