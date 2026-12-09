@@ -31,7 +31,7 @@
                 "name": "curl",
                 "description": "URL request tool and library",
                 "files": ["curl.elf", "libcurl.so", "libcurl_headers", "cacert.pem"],
-                "dependencies": ["libssh2", "openssl"]
+                "dependencies": ["libssh2", "openssl", "zlib"]
             },
             {
                 "name": "elvis",
