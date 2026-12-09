@@ -28,6 +28,12 @@
                 "dependencies": ["dash"]
             },
             {
+                "name": "curl",
+                "description": "URL request tool and library",
+                "files": ["curl.elf", "libcurl.so", "libcurl_headers"],
+                "dependencies": ["libssh2", "openssl"]
+            },
+            {
                 "name": "elvis",
                 "description": "Vi-like text editor",
                 "files": ["elvis.elf", "elvis_data"]
@@ -154,6 +160,13 @@
                 "description": "Standard C++ library",
                 "files": ["libstdc++.a", "libstdc++_headers"],
                 "extra": ["libsupc++.a"]
+            },
+            {
+                "name": "libssh2",
+                "description": "Client-side SSH2 library",
+                "files": ["libssh2.so", "libssh2_headers"],
+                "extra": ["libssh2.a"],
+                "dependencies": ["openssl"]
             },
             {
                 "name": "libpng",
@@ -732,6 +745,44 @@
             "url": "https://github.com/elydre/libatron/releases/download/latest/libgcc.a",
             "make_path": ["out", "zlibs", "libgcc.a"],
             "profan_path": ["lib", "libgcc.a"]
+        },
+        {
+            "name": "curl.elf",
+            "url": "https://github.com/elydre/libatron/releases/download/latest/curl.elf",
+            "make_path": ["out", "zapps", "f", "curl.elf"],
+            "profan_path": ["bin", "f", "curl.elf"]
+        },
+        {
+            "name": "libcurl.so",
+            "url": "https://github.com/elydre/libatron/releases/download/latest/libcurl.so",
+            "make_path": ["out", "zlibs", "libcurl.so"],
+            "profan_path": ["lib", "libcurl.so"]
+        },
+        {
+            "name": "libcurl_headers",
+            "is_targz": true,
+            "url": "https://github.com/elydre/libatron/releases/download/latest/libcurl_headers.tar.gz",
+            "make_path": ["include", "addons", "curl"],
+            "profan_path": ["sys", "include", "curl"]
+        },
+        {
+            "name": "libssh2.so",
+            "url": "https://github.com/elydre/libatron/releases/download/latest/libssh2.so",
+            "make_path": ["out", "zlibs", "libcurl.so"],
+            "profan_path": ["lib", "libcurl.so"]
+        },
+        {
+            "name": "libssh2.a",
+            "url": "https://github.com/elydre/libatron/releases/download/latest/libssh2.a",
+            "make_path": ["out", "zlibs", "libssh2.a"],
+            "profan_path": ["lib", "libssh2.a"]
+        },
+        {
+            "name": "libssh2_headers",
+            "is_targz": true,
+            "url": "https://github.com/elydre/libatron/releases/download/latest/libssh2_headers.tar.gz",
+            "make_path": ["include", "addons"],
+            "profan_path": ["sys", "include"]
         }
     ]
 }
