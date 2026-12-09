@@ -30,7 +30,7 @@
             {
                 "name": "curl",
                 "description": "URL request tool and library",
-                "files": ["curl.elf", "libcurl.so", "libcurl_headers"],
+                "files": ["curl.elf", "libcurl.so", "libcurl_headers", "cacert.pem"],
                 "dependencies": ["libssh2", "openssl"]
             },
             {
@@ -766,10 +766,16 @@
             "profan_path": ["sys", "include", "curl"]
         },
         {
+            "name": "cacert.pem",
+            "url": "https://raw.githubusercontent.com/elydre/libatron/refs/heads/main/rsc/_files/cacert.pem",
+            "make_path": ["out", "zada", "common", "cacert.pem"],
+            "profan_path": ["zada", "common", "cacert.pem"]
+        },
+        {
             "name": "libssh2.so",
             "url": "https://github.com/elydre/libatron/releases/download/latest/libssh2.so",
-            "make_path": ["out", "zlibs", "libcurl.so"],
-            "profan_path": ["lib", "libcurl.so"]
+            "make_path": ["out", "zlibs", "libssh2.so"],
+            "profan_path": ["lib", "libssh2.so"]
         },
         {
             "name": "libssh2.a",
